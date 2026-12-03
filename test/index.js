@@ -1,6 +1,7 @@
 'use strict'
 
-const { fork } = require('child_process')
+const { fork, spawn } = require('child_process')
+const { once } = require('events')
 const test = require('ava').default
 
 const existsPID = require('..')
@@ -13,6 +14,8 @@ test('true', t => {
   t.true(existsPID(proc.pid))
 })
 
-test('false', t => {
-  t.false(existsPID(1337))
+test('false', async t => {
+  const exited = spawn(process.execPath, ['-e', ''])
+  await once(exited, 'exit')
+  t.false(existsPID(exited.pid))
 })
