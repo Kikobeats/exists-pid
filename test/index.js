@@ -1,7 +1,7 @@
 'use strict'
 
 const { fork } = require('child_process')
-const test = require('ava')
+const test = require('ava').default
 
 const existsPID = require('..')
 
